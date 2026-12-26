@@ -309,7 +309,7 @@ Finish all the soldering before the LiPo cell goes in.
 | While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have closed T again and then opened R for 2 seconds |
 | Lock it like that again. Then open R, M, T and V together for 5 seconds (a loose 24 V wire), and close all but M again | still refuse a start until you have opened R alone for 2 seconds |
 | While it runs, pull the 24 V | drop K1, and report `mains_on` = 0 from the battery |
-| While it runs, switch the receiver off | drop K1 after 15 minutes. Set `link_loss_min` to 1 for this test, and back again |
+| While it runs, switch the receiver off | drop K1 after 15 minutes. Set `link_loss_min` to 3 for this test, and back again |
 | While it runs, press the XIAO's reset button | drop K1 within about a second, and stay off |
 
 **If any of these fails, do not connect it to a motor.**
@@ -345,7 +345,7 @@ Finish all the soldering before the LiPo cell goes in.
 | `period_s` | 60 | Time between reports. A change is told at once |
 | `rest_s` | 60 | Least rest between a stop and the next start, in seconds. Submersible pumps often need several minutes |
 | `most_starts` | 50 | Most starts in 24 hours |
-| `link_loss_min` | 15 | Off after this many minutes without the receiver. 0 keeps it running: only for a motor that does no harm when it runs on |
+| `link_loss_min` | 15 | Off after this many minutes without the receiver. **At least 3 times `period_s`**, or it stops by itself with the receiver there. 0 keeps it running: only for a motor that does no harm when it runs on |
 | `proof_s` | 5 | The contactor has to follow within this time |
 | `max_run_min` | 60 | The longest run, in minutes |
 | `normal_ma` | 0 | The motor's usual current in mA: the highest of `phase_1` to `phase_3`, times 1000, while it works properly. 0 switches the check for running dry off |
@@ -358,7 +358,7 @@ Finish all the soldering before the LiPo cell goes in.
 
 | Name | Meaning |
 |---|---|
-| `running` | the contactor is in, or a clamp sees more than about 1 A although the contact says off. After a stop it turns to 0 only when that current is gone too. **Missing while `mains_on` is 0**, because the unit can't see the contactor without its 24 V |
+| `running` | the contactor is in, or a clamp sees more than about 1 A although the contact says off. After a stop it turns to 0 only when that current is gone too. **Missing while `mains_on` is 0**, or while the 24 V wire to the contacts is loose, because the unit can't see the contactor without its 24 V |
 | `remote_allowed` | the selector is on Remote. Also missing while `mains_on` is 0 |
 | `tripped` | the overload relay has tripped. A pressed emergency stop shows as `running` = 0 only |
 | `supply_fault` | the phase relay finds a phase missing or in the wrong order, or there is no control voltage (look at its fuse), or the clamps found one phase far below the others. What the clamps found stays on until the selector was turned away from Remote and back. **Have an electrician look before you start again** |

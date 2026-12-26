@@ -81,21 +81,22 @@ About **₹6,500** for the unit and very roughly **₹14,000 to ₹20,000** for 
 |---|---|---|
 | QS, isolator | three poles, for motors, with a handle that takes a padlock | 1,500 (est.) |
 | Q1, motor breaker | three poles, set to the motor. With a breaker for wiring only, ask which type and size suits the motor's start | 2,500 (est.) |
-| KM, contactor | category **AC-3**, at least 1.25 times the motor's nameplate current at 415 V, coil for the control voltage, two free normally open contacts: one holds, one is for M | 1,500 (est.) |
+| KM, contactor | category **AC-3**, at least 1.25 times the motor's nameplate current at 415 V, coil for the control voltage, one free normally open contact, which holds. The one for M is a part of its own, below | 1,500 (est.) |
 | F1, overload relay | range around the nameplate current, class 10, trips on a lost phase, **manual reset** | 1,500 (est.) |
 | PH, phase relay | must see **a missing phase and a wrong phase order**. Many "single phasing preventers" see only the first, so read the data sheet. One normally open contact, closed while all is good, rated AC-15 for the contactor's coil, and a data sheet that names its largest fuse. Such as the L&T SM301 ([mgckart](https://www.mgckart.in/products/lauritz-knudsen-sm301-single-phasing-preventor-415v-ma51bc)), if its data sheet confirms the phase order | 1,220 |
-| Fuses | three small ones, or a three-pole breaker, for **the taps to PH**, right where they leave the main wires. PH's maker says how big. One **control fuse, 2 A at most**, and never bigger than the data sheets of PH, K1, K2, S1, F1 and the buttons allow for their contacts. A short would weld them otherwise | 600 (est.) |
+| Fuses | three small ones, or a three-pole breaker, for **the taps to PH**, right where they leave the main wires. PH's maker says how big. One **control fuse, 2 A at most**, also right at the main wires, like the breaker of the 24 V supply, and never bigger than the data sheets of PH, K1, K2, S1, F1 and the buttons allow for their contacts. A short would weld them otherwise | 600 (est.) |
 | Green button, red button, emergency stop if needed | rated AC-15 for the contactor's coil. The red ones open the circuit by force ("positive opening") | 500 (est.) |
 | S1, selector | 22 mm, three positions that stay, left - 0 - right, with **four** normally open contact blocks: one that closes at the left, three at the right. Rated AC-15 for the contactor's coil. One of the three carries 24 V, so its circuit needs protective separation from the others. Label it LOCAL, OFF, REMOTE | 700 (est.) |
 | K1, permit relay | 24 V DC coil of at most 40 mA, **two** changeover poles, contacts rated for the control voltage and the contactor's coil (see below), **reinforced insulation (protective separation) between coil and contacts**, with socket | 500 (est.) |
 | K2, start relay | the same, one pole is enough | 500 (est.) |
 | K3 and K4, "overload healthy" and "phases good" relays | two of the same: **coil for the control voltage**, such as 230 V AC, reinforced insulation between coil and contacts, one changeover pole that also switches 24 V DC at 5 mA well (gold-plated or bifurcated contacts) | 1,000 (est.) |
-| Extra auxiliary contact on the contactor | normally open, rated for 24 V DC at 5 mA, with protective separation from the mains contacts beside it | 200 (est.) |
-| 24 V DC supply | certified, isolated output (SELV), DIN rail, **0.3 to 1 A, never more**, such as Mean Well HDR-15-24 ([DigiKey India](https://www.digikey.in/en/products/filter/industrial-din-rail-power-supplies/1064), ₹1,110 before tax), with its own small breaker. Fed **between the isolator and the contactor, never from before the isolator** | 1,310 |
+| Extra auxiliary contact on the contactor | normally open, rated for 24 V DC at 5 mA, **in a block of its own with nothing else on it**, with protective separation from the main contacts and from the 230 V holding contact | 200 (est.) |
+| 24 V DC supply | certified, isolated output (SELV), DIN rail, **0.3 to 1 A, never more**, such as Mean Well HDR-15-24 ([DigiKey India](https://www.digikey.in/en/products/filter/industrial-din-rail-power-supplies/1064), ₹1,110 before tax), with its own small breaker. Fed **between the isolator and the contactor, never from before the isolator**. **Its input is 230 V: one phase and neutral, or the control transformer, in front of PH's contact. Never two phases,** unless its data sheet allows 415 V. Its minus is not joined to earth | 1,310 |
 | Control transformer to 230 V, with its fuses, one side joined to earth | only if the panel has no neutral, or if the contactor coil is for 415 V | 1,200 (est.) |
 | Suppressor across the contactor's coil | the one that the contactor's maker sells for it, if it has none | 150 (est.) |
 | Eight-core cable, 6 to 6.5 mm thick outside, 0.2 mm² or more per core, and a two-core cable of the same thickness | at most 10 m | 400 (est.) |
 | Four-core cable for the clamps, about 4.1 mm thick outside, such as LiYY 4 × 0.14 mm², and a four-way terminal strip | at most 10 m. The hole in the case is 4.2 mm. You can drill it to 5 mm at most. Inside the panel, the clamps' leads run beside 415 V wires, so they need a sleeve made for that voltage. A screen helps beside big cables | 300 (est.) |
+| Earth-leakage protection, if the supply has none yet | type and trip current by the electrician and the local rules, above all for a pump | 3,000 (est.) |
 | Panel box with earth bar, ducts and signs | metal or plastic, closed | 2,000 (est.) |
 
 **How big for which motor?** The nameplate decides. As a rough guide at 415 V:
@@ -152,9 +153,9 @@ There is also a [PDF to print](docs/wiring_diagram.pdf). Contact numbers are the
 
 | Terminal | Goes to | Closed or on means |
 |---|---|---|
-| 24 | one side of all coils and contacts below. Both 24 terminals are the same | |
-| P | coil of K1 | the motor may run |
-| S | coil of K2 | start, for under a second |
+| 24 | **plus:** the A1 side of both coils, and one side of the contacts below. Both 24 terminals are the same. **Take it only from here.** The contacts numbered 24 on S1 and K1 carry mains | |
+| P | coil of K1, A2 side | the motor may run |
+| S | coil of K2, A2 side. A relay or socket with a diode or light works only this way round | start, for under a second |
 | R | S1, a contact that closes on Remote | orders are allowed |
 | M | contactor KM, free normally open contact | the contactor is in |
 | T | K3, normally open contact | overload relay healthy, control voltage there |
@@ -196,6 +197,8 @@ The clamps end on a terminal strip in the panel's 24 V part. From there one four
 | What happens | What the design does |
 |---|---|
 | The unit loses power, hangs or restarts | K1 lets go and the motor stops. It stays off |
+| The unit's radio part stands still, while the rest works on | No order would get through any more, so K1 lets go within about a minute and the motor stops |
+| The wire at P touches the supply's minus | It is like a stuck K1: **a stop by radio does nothing.** At S, it is like a stuck K2. That is why the supply's minus must not be joined to earth, or a chafed wire on the panel's metal does the same |
 | The receiver or the radio fails | The motor stops after `link_loss_min`, 15 minutes at first |
 | Somebody presses the red button and the page says Start | Refused until the selector was turned away from Remote and back. A press while the motor is off can't be seen, and **a press is forgotten if the power goes within 2 seconds of it.** So whoever presses it also turns the selector to Off |
 | A short dip in the mains drops the contactor | The unit waits 0.15 seconds to see whether PH or the supply went too. A dip that only the contactor feels is still taken for the red button, and then somebody has to go there |
@@ -208,14 +211,14 @@ The clamps end on a terminal strip in the panel's 24 V part. From there one four
 | Two phases are swapped before the panel | PH does not close, and nothing starts. **Swapped behind PH, nobody notices:** check the direction after every work on the motor's wires |
 | A clamp's wire breaks | Reported as `sensor_fault`. The motor runs on, and the clamps don't watch the phases until it is mended |
 | A clamp falls off, or its two wires touch | It looks like a lost phase, so the motor stops |
-| Two clamps are on the same wire | **The unit can miss a lost phase.** Step 10 of the fitting finds it |
+| Two clamps are on the same wire | **The unit can miss a lost phase.** Only following the wires with the eye finds it (step 10). The test with an empty clamp does not |
 | The motor takes less than about 1 A | The currents are not compared. PH and F1 still work |
 | PH's contact sticks | The motor starts with a phase missing or runs backwards. The clamps see the missing phase, but nothing sees the wrong order. Test PH every three months |
-| **K2 sticks** | The red button stops the motor, but if you let go too early, it can run again for up to a second. By then the unit has taken K1 away, and it stays off. **Hold the red button for 2 seconds, and turn the selector to Off.** Nothing reports a stuck K2, so test it (below) |
-| The contactor's holding contact or the green button sticks | On Local, **the motor starts by itself** when the red button is let go, when the power or a phase comes back, or when somebody turns the selector to Local. On Remote it starts only with an order. The electrician tests for it (below) |
+| **K2 sticks** | The red button stops the motor, but if you let go too early, it can run again for up to a second. By then the unit has taken K1 away, and it stays off. After a very short tap, under about 0.2 seconds, it can simply run on, and the unit notices nothing. **Hold the red button for 2 seconds, and turn the selector to Off.** Nothing reports a stuck K2, so test it (below) |
+| The contactor's holding contact or the green button sticks | On Local, **the motor starts by itself** when the red button is let go, when the power or a phase comes back, or when somebody turns the selector to Local. On Remote it starts only with an order, but there a short tap on the red button can let it run on. The electrician tests for it (below) |
 | **A control wire behind the red button touches a live wire** | **The motor can start by itself, and in the worst place only the isolator stops it.** The red button, the emergency stop, the overload relay, PH and the selector may do nothing any more. Lock the isolator until the wire is repaired. **Lead all wires behind the red button apart from those that are always live.** The tests of the red button, when fitting and later, show it |
 | The Local contact of the selector sticks | **The green button starts the motor in every position, even on Off. The selector no longer stops it, and a stop by radio may not either.** The red button and the isolator still do. On Remote the unit reports `not_obeyed`. The electrician tests for it (below) |
-| **K1's contact sticks** | **A stop by radio does nothing.** The unit reports `not_obeyed`. The red button, the selector and the isolator still work, and after them the page can't start the motor until the selector was turned away from Remote and back |
+| **K1's contact sticks** | **A stop by radio does nothing, and the green button can start the motor on Remote.** The unit reports `not_obeyed`. The red button, the selector and the isolator still work, and after them the page can't start the motor until the selector was turned away from Remote and back |
 | **The contactor itself sticks** | **Nothing but the isolator or breaker stops the motor.** The unit reports `not_obeyed`. It does that only after a stop from the page or by itself, with the selector left on Remote. If the motor runs on after the red button or on Off, no alarm comes. **Lock the isolator until the contactor has been changed: when it is switched on again, the motor runs at once.** If only one of its poles sticks, the contact at M can open all the same, and the unit knows it only from the clamps. When in doubt, check the motor there |
 | The wire at M breaks while the motor runs | The unit stops it, and reports `not_obeyed` if the clamps still see current |
 | Somebody holds the red button, or has latched the emergency stop, while the page says Start | Nothing starts. The unit reports `not_obeyed`, and refuses further starts until the selector was turned away from Remote and back |
@@ -246,8 +249,8 @@ This product needs both circuit boards. The first is the [motor control unit's b
 3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Never plug it straight onto the XIAO here. Fit the antenna.
 4. Check with a meter that BAT+ and GND, 3V3 and GND, 5V and GND, and SUPPLY + and − are not joined.
 5. Give it power from USB first, without the lithium cell and with nothing on the terminals. Load the program. Take USB off.
-6. Check the pack's polarity with a meter, and plug it in. Take it out again before you solder the clamp board on.
-7. Solder the clamp board on (below). Cut all soldered pins under the main board to 2 mm or less. Lay the board on the case's four posts and hold it with four **M2 × 5 mm** screws. Longer ones can come through the floor.
+6. Solder the clamp board on (below). Cut all soldered pins under the main board to 2 mm or less. Lay the board on the case's four posts and hold it with four **M2 × 5 mm** screws. Longer ones can come through the floor.
+7. Check the pack's polarity with a meter, and plug it in.
 
 The computer found no part of the board in the way in the case. The heights of the radio board's socket (8.5 mm) and pins are our estimates, and leave little room under the lid, so measure a kit before you order boards.
 
@@ -271,7 +274,7 @@ Do this before the main board goes into the case.
 ## Loading the firmware
 
 > [!WARNING]
-> Take the terminals SUPPLY **and** PANEL off before you connect the XIAO to a computer. **Fit the antenna before you power the radio.**
+> Never connect the XIAO to a computer while wires are on the terminals SUPPLY or PANEL. For an update of a unit that is fitted, the electrician locks the isolator off, and undoes and insulates them. **Fit the antenna before you power the radio.**
 
 1. In the Arduino IDE's Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
@@ -282,18 +285,20 @@ You don't change `LINK_KEY` for this product. It isn't used.
 
 ## Putting it together
 
-Finish all the soldering before the LiPo cell goes in.
+Finish all the soldering before the LiPo cell goes in, and **never cut or solder on the board while the pack is plugged in.**
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening, and crimp the BATTERY plug on.
 2. Keep the four wall screw holes free: two are beside the board, and two are under the pack. Lay the antenna flat along a side wall.
-3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, do not solder onto the cell itself, and if its plug has to go, change **one wire at a time**.
+3. Wire the pack: first OUT+ and OUT− to the flat half of the contacts, and the cell last, red to B+ and black to B−. Keep the cell's bare wires apart all the time, do not solder onto the cell itself, and if its plug has to go, change **one wire at a time**.
 4. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 
 ## Testing it on the table
 
 **Do this before any electrician comes.** You need the 24 V supply, two 24 V relays as K1 and K2, and four switches from 24 to R, M, T and V. Feed all four switches by **one** wire from 24, because one test takes it out. Join A, 2 and 3 to B, which stands for three clamps without current. No mains. Add the unit to the receiver first, as in [Setting it up](#setting-it-up).
 
-"Drop K1" means within about a second, because the permit circuit empties slowly on purpose. **Whenever K1 drops, open M within a second,** as a contactor would. Otherwise the unit asks for a turn of the selector (R open for 2 seconds) before the next start.
+"Drop K1" means within about a second, because the permit circuit empties slowly on purpose. **Two rules, or the tests prove nothing.** Press Start only when the rest is over, a minute after the last stop: before that, every unit refuses. And read the reason on the page: a locked unit says "It was stopped at the motor, or its protection tripped", and nothing else counts as a lock.
+
+**Whenever K1 drops, open M within a second,** as a contactor would. Otherwise the unit asks for a turn of the selector (R open for 2 seconds) before the next start.
 
 | Do this | It should |
 |---|---|
@@ -303,11 +308,11 @@ Finish all the soldering before the LiPo cell goes in.
 | Start again after the rest, and close M | keep K1 and report `running` |
 | Press Stop | drop K1. Open M |
 | While it runs, open R or V, one at a time | drop K1 each time and stay off when you close it again. V shows as `supply_fault` |
-| Put V, T and M on one common wire to 24, and open that while it runs | drop K1 and show `supply_fault`, not `tripped`. After you close V and T, but not M, and after the rest, the page can start again |
+| Put V, T and M on one common wire to 24, and open that while it runs | drop K1 and show `supply_fault`, not `tripped`. Open M's switch, and join the common wire again, so that V and T close together. After the rest, the page can start again |
 | Take the bridge off terminal 2 while it runs | show `sensor_fault`, and keep K1 on. Do the same with 3 and with A |
-| With the bridges in place of clamps 2 and 3, put clamp 1 on A and B, round one wire of a certified 230 V appliance of at least 500 W that is not opened or changed (use a bought line splitter), and run it while K1 is on | show its amperes in `phase_1`, drop K1 within about 4 seconds with `supply_fault`, and refuse a start until you have opened R for 2 seconds |
+| With the bridges in place of clamps 2 and 3, put clamp 1 on A and B, round one wire of a certified 230 V appliance of at least 500 W that is not opened or changed (use a bought line splitter), and run it while K1 is on | show its amperes in `phase_1`, drop K1 within about 4 seconds with `supply_fault`. **Switch the appliance off and open M.** After the rest, refuse a start until you have opened R for 3 seconds |
 | Do the same with the clamp on 2 and B, and on 3 and B. The two other inputs keep their bridges to B | show the amperes in `phase_2` and in `phase_3` |
-| While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have closed T again and then opened R for 2 seconds |
+| While it runs, open M **and leave it open** (the red button). In a second run, open T and right after it M (a trip) | drop K1, and refuse a start after the rest until you have closed T again and then opened R for 2 seconds |
 | Lock it like that again. With M open, take out the one wire that feeds the four switches for 5 seconds, and put it back (a loose 24 V wire) | still refuse a start until you have opened R alone for 2 seconds |
 | While it runs, pull the 24 V | drop K1, and report `mains_on` = 0 from the battery |
 | While it runs, switch the receiver off | drop K1 after 15 minutes. Set `link_loss_min` to 3 for this test, and back again |
@@ -324,14 +329,14 @@ Finish all the soldering before the LiPo cell goes in.
 3. The electrician builds the panel as in the diagram, and sets F1 to the motor's nameplate current. Keep the 24 V wires apart from the mains wires, in their own sleeve or duct. **Earth the motor and the panel.**
 4. Check with the relays' and the contacts' data sheets that mains and 24 V have protective separation inside each. Put one clamp round **each** of the three insulated wires to the motor, after the overload relay. Never round a whole cable. Each has to click shut.
 5. Put the warning sign on the motor and the starter.
-6. **Take the motor's wires off F1 and insulate their ends.** Then switch on. The panel is live now, so this is for the electrician alone. If the page shows `supply_fault` and nothing pulls, PH may see the wrong phase order, which is as likely as the right one in a new panel. **Never bridge PH.** Isolate, lock, prove dead, and swap two wires on the **outgoing** side of the isolator. That turns the order for PH and the motor together. Then try the control circuit on Local, Off and Remote: green, red, overload relay's test button, emergency stop, start and stop from the page. Green must do nothing on Off, and nothing on Remote while the page has not started the motor. Turning to Off has to open the contactor. On Local it has to stay open after the power was away, **and after you press red and let go, until green is pressed.** **On Local, bridge R to 24 and press Start on the page: K1 and K2 pull, and the contactor must not.** Take the bridge out.
-7. **Test PH, still without the motor.** With the isolator off and locked, swap two of the wires that go to PH. Switch on: the contactor must not pull on Local or on Remote, and the page shows `supply_fault`. Switch off, lock, and put the wires back. Then take one of PH's wires off and do the same.
-8. **Check the direction.** Connect the motor. The electrician starts it for a moment on Local. If it turns the wrong way, swap two of the motor's wires **behind the contactor**, never the wires of PH. A submersible pump that turns backwards gives little water, so compare the flow and the pressure.
+6. **Take the motor's wires off F1 and insulate their ends.** Then switch on. The panel is live now, so this is for the electrician alone. If the page shows `supply_fault` and nothing pulls, PH may see the wrong phase order, which is as likely as the right one in a new panel. **Never bridge PH.** Isolate, lock, prove dead, and swap two wires on the **outgoing** side of the isolator. That turns the order for PH and the motor together. Then try the control circuit on Local, Off and Remote: green, red, overload relay's test button, emergency stop, start and stop from the page. Green must do nothing on Off, and nothing on Remote while the page has not started the motor. Turning to Off has to open the contactor. On Local it has to stay open after the power was away, **and after you press red and let go, until green is pressed.** **Before each of these tests the contactor has to be in.** On Remote, after the red button, the emergency stop or the overload relay, wait 3 seconds, turn the selector to Off for 2 seconds and back, and wait for the rest before you start again. **The last test needs a bridge from R to 24. Isolate, lock and prove dead before you put it in, and again before you take it out. It goes into the unit's own terminal PANEL, never into the panel: the contacts numbered 24 there carry mains.** With the selector on Local and the rest over, press Start on the page: K1 and K2 pull, K2 lets go within a second and K1 after about 5, and the contactor must not pull. If the relays don't pull, the test doesn't count. Take the bridge out.
+7. **Test PH, still without the motor.** With the isolator off and locked, swap two of the wires that go to PH. Switch on: the contactor must not pull on Local or on Remote, and the page shows `supply_fault`. Switch off, lock, prove dead, and put the wires back. Then take one of PH's wires off, **insulate its end, which can be live**, and do the same. **Isolate, lock and prove dead, and put it back.**
+8. **Check the direction.** Still isolated, locked and proved dead, connect the motor. The electrician starts it for a moment on Local. If it turns the wrong way, **isolate, lock and prove dead again**, and swap two of the motor's wires **behind the contactor**, never the wires of PH. A submersible pump that turns backwards gives little water, so compare the flow and the pressure.
 9. On Remote with the motor running, try the red button, the emergency stop and the overload relay's test button, one after the other. Each has to stop it, and it has to stay off when you let go. **After each one,** set the button or the relay back, wait 3 seconds, turn the selector to Off for 2 seconds and back to Remote, and start again from the page after the rest: on a motor that is already off, the next test proves nothing. After the overload relay's test button the page has to show **`tripped`**.
-10. **Test each clamp.** Follow the three wires from F1: one clamp on each. Then isolate, lock and prove dead, take one clamp off its wire, close it empty, and start on Remote. The motor has to stop within about 4 seconds, with `supply_fault`. Isolate again, put it back, turn the selector to Off for a moment with the power on, and do the next one. Keep to the rest between starts.
+10. **Test each clamp, also after every later work on the clamps or the motor's wires.** Isolate, lock and prove dead, and follow the three wires from F1 with the eye: one clamp on each, never two on one. Then isolate, lock and prove dead, take one clamp off its wire, close it empty, and start on Remote. The motor has to stop within about 4 seconds, with `supply_fault`. Isolate again, put it back, switch on, wait until the page hears the unit, turn the selector to Off for 3 seconds and back, and do the next one. Keep to the rest between starts.
 11. Look at `phase_1`, `phase_2` and `phase_3`. They should be close together and near the nameplate current. If one is 10 % or more away from their average, ask the electrician to find out why.
 
-**Every three months:** repeat steps 6, 7, 9 and 10. Then stop the motor by the page, **isolate, lock and prove dead**, pull K1 and K2 out of their sockets, and measure their contacts 11-14 and 21-24 with a meter. All have to be open.
+**Every three months:** repeat steps 6 to 10. Step 8 comes before the motor runs, because its wires were off, and PH doesn't see them swapped. If PH was good before and is not now, look for its own wires first, and don't swap the main wires. Then stop the motor by the page, **isolate, lock and prove dead**, pull K1 and K2 out of their sockets, and measure their contacts 11-14 and 21-24 with a meter. All have to be open.
 
 **Everybody who uses it should know:** to stop it for good, hold the red button for 2 seconds and turn the selector to Off. When you change from Remote to Local, wait a moment on Off, so that the contactor lets go.
 
@@ -372,7 +377,7 @@ Finish all the soldering before the LiPo cell goes in.
 
 **`running` = 0 does not mean that the motor is safe to touch.**
 
-With a LoRaWAN gateway the unit can report, but it takes no orders there and stops a running motor at `link_loss_min`. Use the home receiver. [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) is for the reports.
+With a LoRaWAN gateway the unit can report, but it takes no orders there. The change to it restarts the unit, so a running motor stops. Use the home receiver. [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) is for the reports.
 
 ## Its battery
 

@@ -115,7 +115,9 @@ void motorTask(void*) {
       inputs.currentKnown = true;
       if (milliamps[i] > inputs.currentMa) inputs.currentMa = milliamps[i];
     }
-    phases.step(clampKnown[0] && clampKnown[1] && clampKnown[2], milliamps, inputs.remote, inputs.power, now);
+    // With a loose 24 V wire every contact reads open. Then the selector says nothing, and releases nothing
+    const bool selectorKnown = inputs.power && seen.supply && seen.healthy;
+    phases.step(clampKnown[0] && clampKnown[1] && clampKnown[2], milliamps, inputs.remote, selectorKnown, now);
     inputs.supplyOk = seen.supply && !phases.lost();
     inputs.contact = contact.step(seen.runs, now) && !lost;
     // The phase relay sits in front of the overload relay in the control circuit. While it is open,

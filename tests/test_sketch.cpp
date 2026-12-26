@@ -21,7 +21,7 @@ static int bad = 0, done = 0;
 // ---------- The panel: a starter with a contact that holds itself, and the pump behind it ----------
 struct Panel {
   bool remote = true, healthy = true, supply = true, welded = false, redButton = false, on = false;
-  bool radioBusy = false, clampOff = false, wireLoose = false, receiver = true;
+  bool radioBusy = false, wireOff = false, clampOff = false, wireLoose = false, receiver = true;
   double amps = 8;
   double part[3] = {1, 1, 1};  // of these amperes, in each phase
   int brokenWire = 0;          // 2 or 3: that clamp is off
@@ -88,6 +88,8 @@ void vTaskDelay(uint32_t ticks) {
     const bool k3 = p.healthy && p.k3Since > p.k3Late, k4 = p.supply || (p.supplyLag > 0 && p.supplyLag--);
     fakeLevel[D4] = p.radioBusy && fakeTicks % 7 ? LOW : HIGH;
     expanderChip.reg[0x13] = uint8_t(~((p.remote ? 1 : 0) | (p.on && !p.auxStuckOpen ? 2 : 0) | (k3 ? 4 : 0) | (k4 ? 8 : 0)));
+    // The 24 V wire to the contacts is loose
+    if (p.wireOff) expanderChip.reg[0x13] = 0xFF;
   }
   const uint32_t ms = uint64_t(fakeTicks - begunAt) * 1000 / 1024;
   if (p.receiver && ms % 60000 == 0) reported(true);
@@ -163,6 +165,19 @@ int main() {
   play({{61000, [] { ask(kStart); }}, {63000, [] { p.redButton = true; }}, {64000, [] { p.redButton = false; }},
         {130000, [] { CHECK(!p.on); CHECK(ask(kStart).why == kStoppedHere); CHECK(value(kRefusedWhy) == kStoppedHere); p.remote = false; }},
         {132000, [] { p.remote = true; }}, {133000, [] { CHECK(ask(kStart).result == kOrderTaken); }}, {134000, [] { CHECK(p.on); p = Panel(); }}, {134100, [] {}}});
+
+  // The 24 V wire to the contacts is loose for a while. That is not somebody who turned the selector
+    play({{61000, [] { ask(kStart); }}, {63000, [] { CHECK(p.on); p.redButton = true; }}, {64000, [] { p.redButton = false; }}, {130000, [] { CHECK(ask(kStart).why == kStoppedHere); p.wireOff = true; }},
+          {140000, [] { CHECK(value(kNotObeyed) == 0); p.wireOff = false; }}, {142000, [] { CHECK(!p.on); CHECK(ask(kStart).why == kStoppedHere); p.remote = false; }}, {144000, [] { p.remote = true; }},
+          {145000, [] { CHECK(ask(kStart).result == kOrderTaken); }}, {147000, [] { CHECK(p.on); p = Panel(); }}, {147100, [] {}}});
+  // The unit restarts while the contactor is in. It lets go with the permit relay: no false alarm
+  p.on = true;
+  p.charge = 1;
+  play({{20000, [] { CHECK(!p.on); CHECK(value(kNotObeyed) == 0); CHECK(!control.waitsForReset()); }}, {61500, [] { CHECK(ask(kStart).result == kOrderTaken); }}, {63000, [] { CHECK(p.on); p = Panel(); }}, {63100, [] {}}});
+
+  // Nor does it release what the clamps found
+  play({{61000, [] { ask(kStart); }}, {70000, [] { p.part[1] = 0; }}, {76000, [] { CHECK(!p.on); CHECK(value(kSupplyFault) == 1); p.part[1] = 1; p.wireOff = true; }}, {80000, [] { p.wireOff = false; }},
+        {150000, [] { CHECK(value(kSupplyFault) == 1); CHECK(ask(kStart).result != kOrderTaken); p.remote = false; }}, {152000, [] { p.remote = true; }}, {153000, [] { CHECK(value(kSupplyFault) == 0); p = Panel(); }}, {153100, [] {}}});
 
   // In Local the motor belongs to the people there
   play({{100, [] { p.remote = false; p.on = true; }}, {90000, [] { CHECK(value(kRunning) == 1); CHECK(value(kNotObeyed) == 0); CHECK(ask(kStart).why == kNotOnRemote); p = Panel(); }}, {90100, [] {}}});

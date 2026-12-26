@@ -200,7 +200,9 @@ The clamps end on a terminal strip in the panel's 24 V part. From there one four
 | Somebody presses the red button and the page says Start | Refused until the selector was turned away from Remote and back. A press while the motor is off can't be seen, and **a press is forgotten if the power goes within 2 seconds of it.** So whoever presses it also turns the selector to Off |
 | A short dip in the mains drops the contactor | The unit waits 0.15 seconds to see whether PH or the supply went too. A dip that only the contactor feels is still taken for the red button, and then somebody has to go there |
 | Power cut and return | Stays off. The unit reports the cut from its battery |
-| Overload relay trips and resets itself | Stays off until the selector was turned. Set the overload relay to **manual** reset all the same |
+| Overload relay trips and resets itself | Stays off until the selector was turned away from Remote for a second, **with the overload relay already reset**. Set the overload relay to **manual** reset all the same |
+| The 24 V wire to all the panel's contacts is loose | K1 lets go and stays off. What was locked stays locked, because the selector only counts while T and V are closed |
+| **Only the wire at R is loose** | K1 lets go too. But the unit takes that for the selector, so after a second it releases a lock. **Have a panel that stops now and then for no reason looked at, with the isolator locked** |
 | **A phase is lost before the contactor** | PH opens after its own delay and the motor stops, on Local and Remote. This delay can be long: 7 seconds is given for the SM301. While the motor runs, it feeds some voltage back into the lost phase, and some phase relays see nothing then. The clamps and F1 are the second and third look |
 | **A phase is lost behind PH**: burnt contact, loose wire, broken cable | On Remote, the clamps show it, and K1 lets go within about 4 seconds. The page shows `supply_fault`, and the selector has to be turned away from Remote and back. On Local, only the overload relay trips, more slowly |
 | Two phases are swapped before the panel | PH does not close, and nothing starts. **Swapped behind PH, nobody notices:** check the direction after every work on the motor's wires |
@@ -304,7 +306,8 @@ Finish all the soldering before the LiPo cell goes in.
 | Take the bridge off terminal 2 while it runs | show `sensor_fault`, and keep K1 on. Do the same with 3 and with A |
 | With the bridges in place of clamps 2 and 3, put clamp 1 on A and B, round one wire of a certified 230 V appliance of at least 500 W that is not opened or changed (use a bought line splitter), and run it while K1 is on | show its amperes in `phase_1`, drop K1 within about 4 seconds with `supply_fault`, and refuse a start until you have opened R for 2 seconds |
 | Do the same with the clamp on 2 and B, and on 3 and B. The two other inputs keep their bridges to B | show the amperes in `phase_2` and in `phase_3` |
-| While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have opened R for 2 seconds |
+| While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have closed T again and then opened R for 2 seconds |
+| Lock it like that again. Then open R, M, T and V together for 5 seconds (a loose 24 V wire), and close all but M again | still refuse a start until you have opened R alone for 2 seconds |
 | While it runs, pull the 24 V | drop K1, and report `mains_on` = 0 from the battery |
 | While it runs, switch the receiver off | drop K1 after 15 minutes. Set `link_loss_min` to 1 for this test, and back again |
 | While it runs, press the XIAO's reset button | drop K1 within about a second, and stay off |

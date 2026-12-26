@@ -167,6 +167,10 @@ int main() {
   // In Local the motor belongs to the people there
   play({{100, [] { p.remote = false; p.on = true; }}, {90000, [] { CHECK(value(kRunning) == 1); CHECK(value(kNotObeyed) == 0); CHECK(ask(kStart).why == kNotOnRemote); p = Panel(); }}, {90100, [] {}}});
 
+  // Without its 24 V the unit can't see the contacts, so it doesn't say that the motor is off
+  play({{100, [] { p.remote = false; }}, {5000, [] { CHECK(value(kRunning) == 0); fakePower.USBREGSTATUS = 0; }},
+        {9000, [] { CHECK(value(kRunning) == -999); CHECK(value(kRemoteAllowed) == -999); CHECK(value(kMainsOn) == 0); fakePower.USBREGSTATUS = 1; p = Panel(); }}, {9100, [] {}}});
+
   // A stuck contactor
   play({{61000, [] { ask(kStart); }}, {63000, [] { p.welded = true; ask(kStop); }}, {70000, [] { CHECK(p.on); CHECK(value(kNotObeyed) == 1); CHECK(ask(kStart).why == kStillStopping); p = Panel(); }}, {70100, [] {}}});
 

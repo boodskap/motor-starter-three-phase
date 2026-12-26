@@ -355,8 +355,8 @@ Finish all the soldering before the LiPo cell goes in.
 
 | Name | Meaning |
 |---|---|
-| `running` | the contactor is in, or a clamp sees more than about 1 A for 3 seconds although the contact says off |
-| `remote_allowed` | the selector is on Remote |
+| `running` | the contactor is in, or a clamp sees more than about 1 A although the contact says off. After a stop it turns to 0 only when that current is gone too. **Missing while `mains_on` is 0**, because the unit can't see the contactor without its 24 V |
+| `remote_allowed` | the selector is on Remote. Also missing while `mains_on` is 0 |
 | `tripped` | the overload relay has tripped. A pressed emergency stop shows as `running` = 0 only |
 | `supply_fault` | the phase relay finds a phase missing or in the wrong order, or there is no control voltage (look at its fuse), or the clamps found one phase far below the others. What the clamps found stays on until the selector was turned away from Remote and back. **Have an electrician look before you start again** |
 | `not_obeyed` | the motor did not start or stop as told. It stays on until somebody has been there: after a stop that failed, until the selector was turned away from Remote and back, and after a start that failed, until the next start that is accepted. **Send an electrician** |

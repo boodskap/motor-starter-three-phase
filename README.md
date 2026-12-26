@@ -4,6 +4,18 @@ Starts and stops a three-phase motor from a web page, by LoRa radio, and watches
 
 ![Cutaway of the unit on a wall above the starter panel, with its battery, control board, clamp board and three cables](docs/images/cutaway.png)
 
+The main circuit board:
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The small clamp board:
+
+![Top and bottom of the clamp board](docs/images/clamp_board.png)
+
+![The clamp board with its parts](docs/images/clamp_board_assembled.png)
+
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and is tested on a computer against a pretend starter, but nothing has been printed, wired or run on real boards or a real motor yet. Have someone qualified check the design, the circuit board and the wiring before you use it.
 
@@ -226,9 +238,7 @@ The clamps end on a terminal strip in the panel's 24 V part. From there one four
 
 ## Circuit boards
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the boards are [at the top of this page](#three-phase-motor-starter).
 
 This product needs both circuit boards. The first is the [motor control unit's board](hardware/pcb), the same in this whole family. The permit circuit is too important for a perfboard version, so we don't give one.
 
@@ -255,10 +265,6 @@ This product needs both circuit boards. The first is the [motor control unit's b
 The computer found no part of the board in the way in the case. The heights of the radio board's socket (8.5 mm) and pins are our estimates, and leave little room under the lid, so measure a kit before you order boards.
 
 ### Clamp board
-
-![Top and bottom of the clamp board](docs/images/clamp_board.png)
-
-![The clamp board with its parts](docs/images/clamp_board_assembled.png)
 
 The main board can measure one clamp. This small board (14 × 30 mm) adds a converter for the second and third, and sits on the pins marked EXTENSION. Its files are in [`hardware/clamp-board`](hardware/clamp-board): order it with **2 layers**, 1.6 mm, lead-free finish.
 

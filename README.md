@@ -73,6 +73,8 @@ About **₹6,500** for the unit and very roughly **₹14,000 to ₹20,000** for 
 | Screws: 4 pan head M2 × 5 (board), 4 pan head M2.5 × 10 (cable bars), 3 pan head M2.5 × 8 (pack's cover), 4 countersunk M2.5 × 8 (lid), 4 pan head wall screws 4 mm thick, with plugs | 50 (est.) |
 | About 100 g of PETG or ASA filament | 110 (est.) |
 
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
+
 **The starter panel, bought and built by the electrician**
 
 | Part | What to ask for | About ₹ |
@@ -92,7 +94,6 @@ About **₹6,500** for the unit and very roughly **₹14,000 to ₹20,000** for 
 | 24 V DC supply | certified, isolated output (SELV), DIN rail, **0.3 to 1 A, never more**, such as Mean Well HDR-15-24 ([DigiKey India](https://www.digikey.in/en/products/filter/industrial-din-rail-power-supplies/1064), ₹1,110 before tax), with its own small breaker. Fed **between the isolator and the contactor, never from before the isolator** | 1,310 |
 | Control transformer to 230 V, with its fuses, one side joined to earth | only if the panel has no neutral, or if the contactor coil is for 415 V | 1,200 (est.) |
 | Suppressor across the contactor's coil | the one that the contactor's maker sells for it, if it has none | 150 (est.) |
-| 10 MΩ resistor, 0.25 W, with sleeves | shows a broken wire of clamp 1 | 5 (est.) |
 | Eight-core cable, 6 to 6.5 mm thick outside, 0.2 mm² or more per core, and a two-core cable of the same thickness | at most 10 m | 400 (est.) |
 | Four-core cable for the clamps, about 4.1 mm thick outside, such as LiYY 4 × 0.14 mm², and a four-way terminal strip | at most 10 m. The hole in the case is 4.2 mm. You can drill it to 5 mm at most. Inside the panel, the clamps' leads run beside 415 V wires, so they need a sleeve made for that voltage. A screen helps beside big cables | 300 (est.) |
 | Panel box with earth bar, ducts and signs | metal or plastic, closed | 2,000 (est.) |
@@ -167,7 +168,7 @@ There is also a [PDF to print](docs/wiring_diagram.pdf). Contact numbers are the
 |---|---|
 | 2 | clamp 2, its other wire |
 | 3 | clamp 3, its other wire |
-| SCREEN | the screen of the clamps' lead, if it has one. **Only a screen, never a clamp wire.** Leave its other end open. The 10 MΩ resistor goes from here to terminal A of the main board, with a sleeve on both legs |
+| SCREEN | the screen of the clamps' lead, if it has one. **Only a screen, never a clamp wire.** Leave its other end open. |
 
 The clamps end on a terminal strip in the panel's 24 V part. From there one four-core lead, **a cable of its own**, goes to A, B, 2 and 3. It does not matter which way round a clamp sits, or which phase it is on.
 
@@ -300,7 +301,7 @@ Finish all the soldering before the LiPo cell goes in.
 | Press Stop | drop K1. Open M |
 | While it runs, open R or V, one at a time | drop K1 each time and stay off when you close it again. V shows as `supply_fault` |
 | Put V, T and M on one common wire to 24, and open that while it runs | drop K1 and show `supply_fault`, not `tripped`. After you close V and T, but not M, and after the rest, the page can start again |
-| Take the bridge off terminal 2 while it runs | show `sensor_fault`, and keep K1 on. Do the same with 3, and with A when its 10 MΩ resistor is fitted |
+| Take the bridge off terminal 2 while it runs | show `sensor_fault`, and keep K1 on. Do the same with 3 and with A |
 | With the bridges in place of clamps 2 and 3, put clamp 1 on A and B, round one wire of a certified 230 V appliance of at least 500 W that is not opened or changed (use a bought line splitter), and run it while K1 is on | show its amperes in `phase_1`, drop K1 within about 4 seconds with `supply_fault`, and refuse a start until you have opened R for 2 seconds |
 | Do the same with the clamp on 2 and B, and on 3 and B. The two other inputs keep their bridges to B | show the amperes in `phase_2` and in `phase_3` |
 | While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have opened R for 2 seconds |

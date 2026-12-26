@@ -21,7 +21,7 @@ static int bad = 0, done = 0;
 // ---------- The panel: a starter with a contact that holds itself, and the pump behind it ----------
 struct Panel {
   bool remote = true, healthy = true, supply = true, welded = false, redButton = false, on = false;
-  bool radioBusy = false, clampOff = false, receiver = true;
+  bool radioBusy = false, clampOff = false, wireLoose = false, receiver = true;
   double amps = 8;
   double part[3] = {1, 1, 1};  // of these amperes, in each phase
   int brokenWire = 0;          // 2 or 3: that clamp is off
@@ -47,6 +47,8 @@ double push() {
   return up > 0 ? up : 0;
 }
 int16_t fakeClamp() {
+  if (p.wireLoose)  // picks up mains, until the chip's own resistor pulls it down
+    return fakeAdc.CH[0].CONFIG & 1 ? 5 : int16_t((1.65 + 0.6 * sin(2 * M_PI * 50 * fakeTicks / 1024.0)) * 4096 / 3.6);
   const double v = (1.6 + push() + clampVolts(0)) * 4096 / 3.6;
   return p.clampOff ? 0 : int16_t(v < 0 ? 0 : v > 4095 ? 4095 : v);
 }
@@ -204,6 +206,10 @@ int main() {
   for (int k = 0; k < 3; k++)
     play({{100, [k] { if (k) p.brokenWire = k + 1; else p.clampOff = true; }}, {61000, [] { p.amps = 60; ask(kStart); }},
           {67000, [] { CHECK(p.on); CHECK(value(kSensorFault) == 1); CHECK(value(kSupplyFault) == 0); p = Panel(); }}, {67100, [] {}}});
+  // Clamp 1 hangs loose and picks up a voltage: a fault, no current, and a motor that keeps running
+  for (int amps : {8, 60})
+    play({{100, [] { p.wireLoose = true; }}, {5000, [] { CHECK(!control.running()); CHECK(value(kSensorFault) == 1); CHECK(value(kPhase1) == -999); }},
+          {61000, [=] { p.amps = amps; ask(kStart); }}, {67000, [] { CHECK(p.on); CHECK(value(kSensorFault) == 1); CHECK(value(kSupplyFault) == 0); p = Panel(); }}, {67100, [] {}}});
   // No clamp board, and a big motor starts
   converterChip.there = false;
   play({{61000, [] { p.amps = 60; ask(kStart); }}, {67000, [] { CHECK(p.on); CHECK(value(kSensorFault) == 1); p = Panel(); }}, {67100, [] {}}});
